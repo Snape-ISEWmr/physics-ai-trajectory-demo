@@ -1,0 +1,14 @@
+# Coser视频自动化处理工具 - 依赖清单
+
+# 视频抽帧
+decord>=0.6.0
+
+# 图像处理
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# 分布式处理（阶段2使用）
+pyspark>=3.5.0
+
+# RoboWheel 轨迹生成引擎（需单独安装）
+# robowheel>=1.0.0
