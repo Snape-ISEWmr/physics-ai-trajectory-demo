@@ -243,7 +243,15 @@ def _detect_with_opencv(img, detector, config, frame_index):
 
     persons = []
     for i, (x, y, w, h) in enumerate(regions):
-        confidence = float(weights[i][0]) if len(weights) > 0 else 0.0
+        # 修复权重访问错误
+        if len(weights) > i:
+            if isinstance(weights[i], np.ndarray) and weights[i].size > 0:
+                confidence = float(weights[i][0])
+            else:
+                confidence = float(weights[i]) if len(weights) > 0 else 0.5
+        else:
+            confidence = 0.5
+
         if confidence < detector["confidence_threshold"]:
             continue
 
